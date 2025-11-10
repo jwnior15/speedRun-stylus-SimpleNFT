@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { IStylusNFT } from "./IStylusNFT";
 import { ethers } from "ethers";
 
-const contractAddress = "0xe2a8cd01354ecc63a8341a849e9b89f14ff9f08f"; // Get this from run-dev-node.sh output
+const contractAddress = process.env.NEXT_PUBLIC_CONTRACT_ADDRESS || ""; // from build/stylus-deployment-info.json
 const provider = new ethers.JsonRpcProvider(process.env.NEXT_PUBLIC_RPC_URL || "");
 const privateKey = process.env.NEXT_PUBLIC_PRIVATE_KEY || "";
 const signer = new ethers.Wallet(privateKey, provider);
@@ -25,6 +25,9 @@ export function DebugContracts() {
 
   const fetchContractInfo = async () => {
     try {
+      if (!ethers.isAddress(contractAddress)) {
+        throw new Error(`Invalid or missing NEXT_PUBLIC_CONTRACT_ADDRESS: "${contractAddress}". Check your .env.local`);
+      }
       const name = await contract.name();
       const symbol = await contract.symbol();
       setNftName(name);
@@ -44,8 +47,17 @@ export function DebugContracts() {
   };
 
   useEffect(() => {
-    fetchContractInfo();
-    fetchBalance();
+    const init = async () => {
+      try {
+        // Basic connectivity check
+        await provider.getBlockNumber();
+      } catch (e) {
+        console.error("Cannot connect to RPC. Check NEXT_PUBLIC_RPC_URL:", e);
+      }
+      await fetchContractInfo();
+      await fetchBalance();
+    };
+    init();
   }, []);
 
   const handleTransaction = async (

@@ -1,1 +1,1 @@
-/app/packages/cargo-stylus/nft/target/x86_64-unknown-linux-gnu/debug/libstylus_workshop_rust_nft.rlib: /app/packages/cargo-stylus/nft/src/erc721.rs /app/packages/cargo-stylus/nft/src/lib.rs
+/home/jwnior15/Projects/personal/speedrunStylus/speedrun_stylus/packages/cargo-stylus/nft/target/x86_64-unknown-linux-gnu/debug/libstylus_workshop_rust_nft.rlib: /home/jwnior15/Projects/personal/speedrunStylus/speedrun_stylus/packages/cargo-stylus/nft/src/erc721.rs /home/jwnior15/Projects/personal/speedrunStylus/speedrun_stylus/packages/cargo-stylus/nft/src/lib.rs

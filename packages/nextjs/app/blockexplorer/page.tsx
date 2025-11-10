@@ -17,14 +17,14 @@ const localNitro = {
     symbol: "ETH",
   },
   rpcUrls: {
-    default: { http: ["process.env.NEXT_PUBLIC_RPC_URL"] },
-    public: { http: ["process.env.NEXT_PUBLIC_RPC_URL"] },
+    default: { http: [process.env.NEXT_PUBLIC_RPC_URL || "http://localhost:8547/"] },
+    public: { http: [process.env.NEXT_PUBLIC_RPC_URL || "http://localhost:8547/"] },
   },
 } as const;
 
 const publicClient = createPublicClient({
   chain: localNitro,
-  transport: http(),
+  transport: http(process.env.NEXT_PUBLIC_RPC_URL || "http://localhost:8547/"),
 });
 
 const BlockExplorer: NextPage = () => {
